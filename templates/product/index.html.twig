@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Товары{% endblock %}
+
+{% block body %}
+    <h1>Товары</h1>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>Название</th>
+            <th>Описание</th>
+            <th>Цена, руб.</th>
+            <th>Вес, кг</th>
+            <th>Склад</th>
+        </tr>
+        {% for product in products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.description }}</td>
+                <td>{{ product.price|number_format(2, ',', ' ') }}</td>
+                <td>{{ product.weight|number_format(3, ',', ' ') }}</td>
+                <td>{{ product.warehouse.name }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">Товаров пока нет</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Добавление товара{% endblock %}
+
+{% block body %}
+    <h1>Добавление товара</h1>
+    {% if error %}
+        <p role="alert">{{ error }}</p>
+    {% endif %}
+    <form action="{{ path('product_new') }}" method="post">
+        <input type="hidden" name="_token" value="{{ csrf_token('product_new') }}">
+        <p>
+            <label for="name">Название</label><br>
+            <input id="name" name="name" maxlength="100" value="{{ data.name }}" required>
+        </p>
+        <p>
+            <label for="description">Описание</label><br>
+            <textarea id="description" name="description" required>{{ data.description }}</textarea>
+        </p>
+        <p>
+            <label for="price">Цена, руб.</label><br>
+            <input type="number" id="price" name="price" min="0" max="99999999.99"
+                step="0.01" value="{{ data.price }}" required>
+        </p>
+        <p>
+            <label for="weight">Вес, кг</label><br>
+            <input type="number" id="weight" name="weight" min="0.001" max="9999999.999"
+                step="0.001" value="{{ data.weight }}" required>
+        </p>
+        <p>
+            <label for="warehouse">Склад</label><br>
+            <select id="warehouse" name="warehouse" required>
+                <option value="">Выберите склад</option>
+                {% for warehouse in warehouses %}
+                    <option value="{{ warehouse.id }}"{% if data.warehouse == warehouse.id %} selected{% endif %}>
+                        {{ warehouse.name }} — {{ warehouse.address }}
+                    </option>
+                {% endfor %}
+            </select>
+        </p>
+        <button type="submit">Добавить</button>
+    </form>
+{% endblock %}
